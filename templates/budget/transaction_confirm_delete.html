@@ -1,0 +1,26 @@
+{% extends 'budget/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card border-danger">
+      <div class="card-header" style="background:#3a1b1b;border-color:#f44336">
+        <h5 class="mb-0 text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>삭제 확인</h5>
+      </div>
+      <div class="card-body p-4 text-center">
+        <p class="mb-1 text-muted">다음 거래 내역을 삭제하시겠습니까?</p>
+        <p class="fw-bold fs-5 my-3">{{ obj.title }}</p>
+        <p class="{% if obj.transaction_type == 'income' %}income-text{% else %}expense-text{% endif %} fw-bold">
+          {{ obj.amount|floatformat:0 }}원 · {{ obj.date }}
+        </p>
+        <div class="d-flex gap-2 mt-4">
+          <form method="post" class="flex-fill">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger w-100"><i class="bi bi-trash me-1"></i>삭제</button>
+          </form>
+          <a href="{% url 'transaction_list' %}" class="btn btn-outline-secondary flex-fill">취소</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
